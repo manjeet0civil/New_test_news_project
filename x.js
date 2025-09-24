@@ -1,5 +1,4 @@
-const API_KEY = "5ef09fce2ebc479595d9f88686241451";
-const url="https://newsapi.org/v2/everything?q=";
+const API_ENDPOINT = "/api/news?q=";
 
 
 window.addEventListener("load", () => fetchNews("latest"));
@@ -11,7 +10,7 @@ function reload() {
 
 async function fetchNews(query) {
     try {
-        const res = await fetch(`${url}${encodeURIComponent(query)}&apiKey=${API_KEY}`);
+        const res = await fetch(`${API_ENDPOINT}${encodeURIComponent(query)}`);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
         const articles = Array.isArray(data.articles) ? data.articles : [];
